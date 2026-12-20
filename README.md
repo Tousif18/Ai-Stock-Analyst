@@ -1,165 +1,90 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AI Stock Analyst
 
-# 📈 AI Stock Analyst
+AI Stock Analyst is a React application that uses Google Gemini to generate an educational analysis of stock fundamentals entered by the user.
 
-AI Stock Analyst is an AI-powered web application that provides intelligent stock analysis and recommendation insights using Google’s Gemini AI and real-time market data.
+**Important:** The current application does not fetch live market data or connect to Yahoo Finance. Users manually enter the stock price, P/E ratio, market capitalization, 52-week range, optional growth and debt metrics, and market sentiment.
 
-The project allows users to enter a stock symbol and receive:
+## What it does
 
-A concise company overview
+- Accepts stock and company details through a form.
+- Sends the supplied inputs to Google Gemini.
+- Displays a generated company overview, strengths, weaknesses, risks, a model-generated recommendation score, and a Buy / Hold / Avoid label.
+- Includes an educational-use disclaimer.
 
-## Key strengths and risks
+The generated score and verdict are model outputs, not validated investment signals or financial advice. Check all inputs and independently verify important information.
 
-- An AI-generated recommendation percentage
+## Technology stack
 
-- A clear Buy / Hold / Avoid verdict
+- **Frontend:** React 19
+- **Build tool:** Vite 6
+- **Language:** TypeScript
+- **AI integration:** Google GenAI JavaScript SDK (`@google/genai`)
+- **AI model configured in the code:** `gemini-3-flash-preview)
 
-⚠️ This project is built for educational and analytical purposes only.
+## Project structure
 
-## 🚀 Key Features
-
-- 🔍 Stock analysis by entering a stock symbol (e.g., AAPL, TCS.NS)
-
-- 📊 Real-time financial data integration
-
-- 🤖 AI-powered reasoning using Google Gemini
-
-- 📈 Structured, easy-to-read insights
-
-- 🌐 Modern web interface
-
-- 🔐 Secure API key usage via environment variables
-
-## 🧠 How the Project Works
-
-- User enters a stock symbol
-
-- The application fetches financial data
-
-- The data is analyzed by Gemini AI
-
-- AI generates a structured analysis including:
-
-## Company overview
-
-- Strengths
-
-- Weaknesses
-
-- Risks
-
-- Recommendation percentage
-
-- Final verdict
-
-## 🛠️ Tech Stack
-
-- ### Frontend & Backend: Next.js (Node.js)
-
-- ### AI Model: Google Gemini
-
-- ### Stock Data: Yahoo Finance
-
-- ### Language: JavaScript / TypeScript
-
-- ### Environment Management: .env.local
-
-## 📦 Project Structure (High-Level)
-```
+```text
 Ai-Stock-Analyst/
-│
-├── app/              # Application pages
-├── components/       # UI components
-├── public/           # Static assets
-├── package.json      # Project configuration
-├── README.md         # Project documentation
-└── .env.local        # Environment variables (local only)
-```
-## 🔑 Environment Setup
-
-Create a file named .env.local in the root directory:
-```
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-This ensures:
-
-- Secure API usage
-
-- Clean separation of configuration
-
-- Easy deployment
-
-▶️ Run the Project Locally
-- Prerequisites
-
-Node.js (LTS version)
-
-- Steps
-```
-npm install
-npm run dev
+├── components/
+│   ├── Header.tsx
+│   ├── StockForm.tsx
+│   └── AnalysisResult.tsx
+├── services/
+│   └── geminiService.ts
+├── App.tsx
+├── index.tsx
+├── types.ts
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
 ```
 
-- Open in browser:
-```
-http://localhost:3000
-```
-🧪 Example Usage
+## Run locally
 
-Input:
-```
-AAPL
-```
+### Prerequisites
 
-Output:
-```
-Company overview
+- Node.js (LTS recommended)
+- npm
+- A Google Gemini API key for local testing
 
-Strengths & risks
+### Setup
 
-AI recommendation percentage
+1. Clone the repository:
 
-Verdict: Buy / Hold / Avoid
-```
+   ```bash
+   git clone https://github.com/Tousif18/Ai-Stock-Analyst.git
+   cd Ai-Stock-Analyst
+   ```
 
-- ## 🌍 Deployment
+2. Install dependencies:
 
-This project can be easily deployed on platforms such as:
+   ```bash
+   npm install
+   ```
 
-- Vercel
+3. Create a `.env.local` file in the project root:
 
-- Netlify
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key
+   ```
 
-Any Node.js-compatible hosting
+4. Start the development server:
 
-Simply add the GEMINI_API_KEY as an environment variable on the platform.
+   ```bash
+   npm run dev
+   ```
 
-## 🎯 Project Highlights
+5. Open the local URL printed by Vite (the current Vite configuration uses port 3000).
 
-- Uses Google Gemini for reasoning-based analysis
+## API key security note
 
-- Clean and explainable AI outputs
+The current Vite configuration injects the Gemini key into the frontend bundle through a build-time define. A key used this way can be exposed to anyone who can access the deployed application. Do not use a production or privileged API key with this configuration. For a public production deployment, move Gemini requests behind a backend service and keep the key on the server.
 
-- Real-world financial use case
+## Deployment
 
-## Suitable for:
+The frontend is a Vite application and can be deployed to static hosting platforms that support Vite builds, such as Vercel or Netlify. Configure the required environment variable for the build, keeping the API-key exposure warning above in mind.
 
-- Hackathons
+## Disclaimer
 
-- Academic projects
-
-- AI/ML portfolios
-
-## 📌 Disclaimer
-
-This application is intended only for learning and demonstration purposes.
-It does not provide financial or investment advice.
-
-## 👤 Author
-
-Tousif Azim & Shreejita Biswas
-GitHub: [Tousif18](https://github.com/Tousif18)
-      & [Shreejita](https://github.com/Shreejita-Biswas)
+This project is for educational and demonstration purposes only. It does not provide financial advice, and its AI-generated outputs should not be used as the sole basis for investment decisions.
